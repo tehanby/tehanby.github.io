@@ -18,179 +18,321 @@
 <meta name="twitter:title" content="Timothy Hanby — Senior Software Architect">
 <meta name="twitter:description" content="Senior Software Architect specializing in legacy system integration and production AI workflows. Consulting, contract, and advisory engagements.">
 <meta name="twitter:image" content="https://tehanby.github.io/social-card.png">
-<meta name="theme-color" content="#f4f6f8">
+<meta name="theme-color" content="#08080A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f8; --surface:#fff; --surface-muted:#eef2f5; --line:#dce2e8; --text:#183449; --muted:#5e6f7d;
-  --accent:#a25736; --accent-strong:#864329; --accent-soft:#f5ebe6; --ink:#183449;
-  --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'Source Sans 3',system-ui,sans-serif;
+  color-scheme:dark;
+  --bg:#08080A;
+  --surface:#101014;
+  --surface-raised:#15151b;
+  --line:rgba(255,255,255,.08);
+  --rim:rgba(255,255,255,.16);
+  --ink:#F4F4F6;
+  --muted:#9898A6;
+  --meta:#636370;
+  --accent:#10B981;
+  --sans:'Plus Jakarta Sans',Inter,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --content:1240px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden;cursor:default}
-::selection{background:var(--accent-soft);color:var(--ink)}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:88px}
+body{min-width:320px;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);font-variant-numeric:tabular-nums;overflow-x:hidden}
+::selection{background:rgba(16,185,129,.24);color:var(--ink)}
 a{color:inherit;text-decoration:none}
-.pointer-wash{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(420px circle at var(--pointer-x,50%) var(--pointer-y,42%),rgba(162,87,54,.18),transparent 72%),
-    radial-gradient(1100px circle at 100% 0%,rgba(24,52,73,.025),transparent 68%)}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.pointer-wash,.grain{position:fixed;inset:0;pointer-events:none}
+.pointer-wash{z-index:0;background:radial-gradient(420px circle at var(--pointer-x,50%) var(--pointer-y,42%),rgba(16,185,129,.18),transparent 72%),radial-gradient(1100px circle at 100% 0%,rgba(255,255,255,.025),transparent 68%)}
+.grain{z-index:1;width:100%;height:100%;opacity:.025;mix-blend-mode:soft-light}
+.skip-link{position:fixed;top:8px;left:8px;z-index:99;transform:translateY(-160%);padding:9px 12px;background:var(--ink);color:var(--bg);font:11px var(--mono)}
+.skip-link:focus{transform:translateY(0)}
 main,nav,footer{position:relative;z-index:2}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.wrap{width:min(100% - 56px,var(--content));margin-inline:auto}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px max(28px,calc((100% - 1064px)/2));
-  border-bottom:1px solid var(--line);background:rgba(244,246,248,.94);font-family:var(--sans);font-size:14px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-nav ul{display:flex;gap:4px;list-style:none;align-items:center}
-nav ul a{color:var(--muted);padding:6px 10px;border-radius:8px;transition:.2s}
-nav ul a:hover{color:var(--accent);background:var(--accent-soft)}
+/* Floating navigation */
+nav{position:sticky;top:0;z-index:20;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:0 max(28px,calc((100% - var(--content))/2));border-bottom:1px solid var(--line);background:rgba(8,8,10,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:12px}
+.logo{display:inline-flex;align-items:center;gap:10px;width:max-content;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:-.04em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px rgba(16,185,129,.65)}
+nav ul{display:flex;align-items:center;justify-content:center;gap:4px;list-style:none;white-space:nowrap}
+nav ul a{display:block;padding:8px 12px;color:var(--muted);transition:color .3s var(--ease),background .3s var(--ease)}
+nav ul a:hover,nav ul a[aria-current=location]{color:var(--ink);background:rgba(255,255,255,.04)}
+.nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.nav-status{display:inline-flex;align-items:center;gap:8px;font:10px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.nav-status i,.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);font-style:normal;box-shadow:0 0 12px rgba(16,185,129,.5)}
+@media (prefers-reduced-motion:no-preference){.nav-status i,.status i{animation:status-pulse 2.6s ease-in-out infinite}}
+@keyframes status-pulse{50%{box-shadow:0 0 3px rgba(16,185,129,.35)}}
+.nav-cta{font:11px var(--mono);color:var(--ink);padding:8px 12px;border:1px solid var(--line);transition:border-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
+.nav-cta:hover{color:var(--accent);border-color:rgba(16,185,129,.5)}
 
-/* hero */
-.hero{min-height:620px;display:grid;grid-template-columns:1.15fr .85fr;gap:76px;align-items:center;padding-block:112px 92px}
-.hero>div:first-child{max-width:650px}
-.hero-summary{border-left:1px solid #c7d3dc;padding:18px 0 18px 34px;max-width:420px}
-.hero-summary .label{color:var(--accent)}
-.hero-summary>p{font-size:21px;line-height:1.5;letter-spacing:-.015em;color:var(--ink);margin-bottom:32px}
-.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.summary-grid div{display:flex;flex-direction:column;gap:2px}.summary-grid strong{font-size:26px;line-height:1.2;color:var(--accent);font-weight:600}.summary-grid span{font-size:12px;color:var(--muted)}
-.summary-link{display:inline-flex;gap:9px;align-items:center;margin-top:24px;color:var(--accent);font-size:14px;font-weight:600}
-.summary-link:hover{color:var(--accent-strong)}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:22px}
-.eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
-h1{font-family:var(--sans);font-size:clamp(42px,5.2vw,64px);line-height:1.06;letter-spacing:-.045em;font-weight:600;color:var(--ink);max-width:650px}
-h1 .g{color:var(--accent);font-style:normal}
-.role{font-size:clamp(18px,2vw,22px);color:var(--muted);margin:24px 0 30px;min-height:1.6em}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{position:relative;font-size:14px;font-weight:600;padding:12px 18px;border-radius:6px;border:1px solid #bdc9d2;background:var(--surface);transition:background .2s,border-color .2s;display:inline-flex;gap:8px;align-items:center}
-.btn:hover{border-color:var(--accent);background:var(--accent-soft)}
-.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
-.btn.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
-.status{margin-top:32px;display:flex;gap:26px;flex-wrap:wrap;font-family:var(--sans);font-size:13px;color:var(--muted)}
-.status span{display:flex;align-items:center;gap:8px}
-.status i{width:7px;height:7px;border-radius:50%;background:#39805f}
+/* Hero */
+.hero{min-height:min(790px,calc(100svh - 64px));display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.82fr);gap:clamp(44px,8vw,132px);align-items:center;padding-block:104px 92px}
+.hero>div:first-child{max-width:790px}
+.eyebrow,.label,.num,.when,.cap-number,.step .n,.sh small,.proj .num,.hero-summary .spec-kicker{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:27px;color:var(--muted);font-size:11px}
+.eyebrow::before{content:"";width:25px;height:1px;background:var(--accent)}
+h1{max-width:850px;color:var(--ink);font-size:clamp(2.75rem,6vw,5.5rem);line-height:1.05;letter-spacing:-.04em;font-weight:600}
+h1 .g{color:var(--muted);font-style:normal}
+.role{max-width:600px;margin:26px 0 32px;color:var(--muted);font-size:clamp(17px,1.8vw,21px);line-height:1.55}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{position:relative;display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:9px;padding:11px 16px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:12px;font-weight:600;transition:transform .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease);will-change:transform}
+.btn:hover{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.08);color:var(--accent)}
+.btn.primary{border-color:var(--accent);background:var(--accent);color:#08080A}
+.btn.primary:hover{border-color:var(--accent);background:var(--accent);color:#08080A}
+.status{display:flex;flex-wrap:wrap;gap:12px 25px;margin-top:25px;color:var(--muted);font:10px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.status span{display:flex;align-items:center;gap:9px}
+.status span+span{color:var(--meta)}
+.hero-summary{position:relative;max-width:440px;padding:25px 25px 22px;border:1px solid var(--line);border-top:1px solid var(--rim);background:rgba(16,16,20,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero-summary::before{content:"SYSTEM TELEMETRY / 01";display:block;margin-bottom:28px;color:var(--meta);font:10px var(--mono);letter-spacing:.12em}
+.hero-summary .label{display:block;margin-bottom:13px;color:var(--muted);font-size:10px}
+.hero-summary>p{margin-bottom:22px;color:var(--ink);font-size:15px;line-height:1.65}
+.spec-stack{display:grid;gap:6px;margin-bottom:16px;color:var(--muted);font:10px/1.55 var(--mono)}
+.spec-stack .spec-kicker{color:var(--meta);font-size:9px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0;border-block:1px solid var(--line)}
+.summary-grid div{display:flex;flex-direction:column;gap:4px}
+.summary-grid strong{color:var(--ink);font:500 25px/1.2 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.06em}
+.summary-grid span{color:var(--meta);font:9px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.045em}
+.summary-link{display:inline-flex;align-items:center;gap:9px;margin-top:18px;color:var(--muted);font:11px var(--mono);transition:color .35s var(--ease)}
+.summary-link:hover{color:var(--accent)}
+.summary-contact{display:inline-flex;align-items:center;gap:8px;margin:17px 0 0 17px;color:var(--accent);font:10px var(--mono);transition:opacity .35s var(--ease)}
+.summary-contact:hover{opacity:.78}
 
-/* credential band */
-.credential-band{border-block:1px solid var(--line);background:#fff}
-.credential-list{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:19px;padding-bottom:19px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#536775;text-transform:uppercase}
+/* Signal strip */
+.credential-band{border-block:1px solid var(--line);background:rgba(255,255,255,.012)}
+.credential-list{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:17px;color:var(--meta);font:9px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase}
 
-/* sections */
-section{padding:96px 0 32px}
-.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:44px;flex-wrap:wrap}
-.sh small{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.14em;display:block;margin-bottom:10px}
-.sh h2{font-size:clamp(34px,4.4vw,54px);letter-spacing:-.04em;line-height:1.08;font-weight:600;color:var(--ink)}
-.sh p{color:var(--muted);max-width:380px;font-size:15px}
+/* Sections and editorial headings */
+section{padding:112px 0 28px;scroll-margin-top:70px}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:39px;flex-wrap:wrap}
+.sh small{display:block;margin-bottom:11px;color:var(--meta);font-size:10px;letter-spacing:.12em}
+.sh h2{color:var(--ink);font-size:clamp(31px,4vw,52px);line-height:1.08;letter-spacing:-.045em;font-weight:550}
+.sh p{max-width:430px;color:var(--muted);font-size:14px;line-height:1.65}
 
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.tile{position:relative;border-radius:5px;padding:26px;background:var(--surface);border:1px solid var(--line);overflow:hidden;isolation:isolate}
-.tile::after,.tile::before{display:none}
+/* Architectural case-study bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tile{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-top:1px solid var(--rim);border-radius:4px;background:rgba(16,16,20,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:24px}
+.tile::after,.capability-row::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(600px circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(255,255,255,.06),transparent 40%);transition:opacity .45s var(--ease)}
+.tile:hover::after,.capability-row:hover::after{opacity:1}
+.tile>*{position:relative;z-index:1}
 .s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
-.tile h3{font-size:22px;letter-spacing:-.02em;margin-bottom:10px}
-.tile p{color:var(--muted);font-size:15px}
-.label{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:block}
-.big{font-size:clamp(46px,5vw,72px);font-weight:600;letter-spacing:-.05em;line-height:1;color:var(--accent)}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.tag{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:3px;background:var(--surface-muted);border:1px solid #e1e6ea;color:#435868}
-
-
-.capability-list{border-top:1px solid var(--line)}
-.capability-row{display:grid;grid-template-columns:54px minmax(210px,.8fr) minmax(280px,1.4fr) minmax(150px,.65fr);align-items:start;gap:22px;padding:25px 8px;border-bottom:1px solid var(--line);transition:background .2s}
-.capability-row:hover{background:rgba(255,255,255,.65)}
-.cap-number{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:5px}
-.capability-row h3{font-size:20px;line-height:1.25;letter-spacing:-.015em;color:var(--ink);font-weight:600}
-.capability-row p{font-size:15px;line-height:1.55;color:var(--muted);max-width:520px}
-.capability-row>a{font-size:13px;color:var(--accent);font-weight:600;padding-top:3px}
-.capability-row>a:hover{color:var(--accent-strong)}
-
-/* timeline */
-.tl{position:relative;padding-left:34px}
-.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:#cbd6de}
-.job{position:relative;margin-bottom:22px}
-.job::before{content:"";position:absolute;left:-33px;top:30px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.job .tile{padding:26px 28px}
-.jh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.when{font-family:var(--mono);font-size:12px;color:var(--accent)}
-.org{color:var(--muted);font-weight:400}
-.note{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
-.job ul{list-style:none;margin-top:14px;display:grid;gap:8px}
-.job li{color:var(--muted);font-size:15px;padding-left:22px;position:relative}
-.job li::before{content:"—";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
-
-/* projects */
-.proj{display:flex;flex-direction:column;min-height:280px}
-.featured{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;align-items:start;padding:30px 34px}
+.tile h3{margin-bottom:10px;color:var(--ink);font-size:20px;line-height:1.3;letter-spacing:-.025em;font-weight:550}
+.tile p{color:var(--muted);font-size:14px;line-height:1.65}
+.label{display:block;margin-bottom:15px;color:var(--meta);font-size:9px}
+.big{color:var(--ink);font:500 clamp(44px,5vw,66px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.08em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{display:inline-flex;align-items:center;min-height:27px;padding:4px 8px;border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.018);color:var(--muted);font:9px/1.35 var(--mono);transition:transform .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),background .35s var(--ease)}
+.tag:hover{transform:translateY(-2px);border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.055);color:var(--ink)}
+.proj{display:flex;min-height:320px;flex-direction:column;transition:border-color .4s var(--ease),transform .4s var(--ease)}
+.proj:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.featured{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:32px;align-items:start;padding:28px 30px}
 .featured .num{grid-column:1/-1}
-.featured .vis{grid-column:1;grid-row:2/6;height:100%;min-height:250px;margin:18px 0 0}
-.featured h3{grid-column:2;grid-row:2;margin-top:16px;font-size:30px}
+.featured .vis{grid-column:1;grid-row:2/6;min-height:270px;height:100%;margin:17px 0 0}
+.featured h3{grid-column:2;grid-row:2;margin-top:17px;font-size:27px}
 .featured p{grid-column:2;grid-row:3}
 .featured .cs{grid-column:2;grid-row:4}
-.featured .tags{grid-column:2;grid-row:5}
-.featured .vis.dg svg{max-height:260px}
-.proj:hover{border-color:#b7c9d3}
-.proj .num{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.proj .vis{height:120px;border-radius:3px;margin:14px 0 18px;border:1px solid var(--line);position:relative;overflow:hidden;background:#edf2f4}
-.proj .vis::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:20px 20px;mask:radial-gradient(circle at 30% 40%,#000,transparent 75%)}
-.proj:nth-child(2) .vis{background:#edf2f4}
-.proj:nth-child(3) .vis{background:#edf2f4}
-.proj .vis.dg{height:180px;background:#f0f4f6;display:flex;align-items:center;justify-content:center;padding:6px}
-.proj .vis.dg svg{width:100%;height:100%;max-width:560px;position:relative;z-index:1}
-.proj .vis.dg::after{opacity:.5}
+.featured .impact-strip{grid-column:2;grid-row:5}
+.featured .tags{grid-column:2;grid-row:6}
+.proj .num{display:block;color:var(--meta);font-size:9px}
+.proj .vis{position:relative;display:flex;align-items:center;justify-content:center;height:160px;overflow:hidden;margin:13px 0 17px;padding:32px 7px 7px;border:1px solid var(--line);border-radius:3px;background:#0c0c10}
+.proj .vis::before{content:"●  ●  ●     SYSTEM FLOW";position:absolute;inset:0 0 auto;height:25px;padding:6px 10px;border-bottom:1px solid var(--line);color:var(--meta);font:8px/1.4 var(--mono);letter-spacing:.08em}
+.proj .vis.dg svg{position:relative;z-index:1;width:100%;height:100%;max-width:560px;min-width:0}
 .proj p{flex:1}
+.cs{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.cs summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cs summary::-webkit-details-marker{display:none}
+.cs summary::before{content:"+";display:inline-grid;width:18px;height:18px;place-items:center;border:1px solid var(--line);color:var(--accent);transition:transform .35s var(--ease),border-color .35s var(--ease)}
+.cs[open] summary::before{content:"−";border-color:rgba(16,185,129,.5)}
+.cs dl{display:grid;grid-template-columns:96px 1fr;gap:9px 14px;margin-top:14px;font-size:12px}
+.cs dt{padding-top:2px;color:var(--meta);font:9px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cs dd{color:var(--muted);line-height:1.6}
+.cs dd:last-child{color:var(--ink)}
+.proj .impact-strip{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.impact-label{color:var(--meta);font:9px/1.55 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.impact-strip p{color:var(--muted);font:9px/1.65 var(--mono);font-variant-numeric:tabular-nums}
+.proj .tags{margin-top:15px}
+.proj,section{scroll-margin-top:82px}
 
-/* contact */
-.contact{text-align:center;padding:112px 0 96px}
-.contact h2{font-size:clamp(48px,7vw,88px);letter-spacing:-.05em;line-height:1;font-weight:600;color:var(--ink)}
-.contact p{color:var(--muted);margin:24px auto 36px;max-width:520px}
-.contact .cta{justify-content:center}
-.contact .cta button{font:inherit;color:var(--text);cursor:pointer}
-.copy-status{display:block;min-height:24px;margin-top:8px;color:var(--muted);font-size:13px}
-footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--sans);font-size:12px;color:var(--muted);background:#fff}
+/* Capabilities */
+.capability-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0}
+.capability-row{position:relative;isolation:isolate;display:grid;grid-template-columns:34px minmax(0,1fr);align-content:start;gap:11px 15px;min-height:200px;padding:23px 22px;border:1px solid var(--line);border-top:1px solid var(--rim);background:rgba(16,16,20,.75);transition:border-color .4s var(--ease),transform .4s var(--ease)}
+.capability-row>*{position:relative;z-index:1}
+.capability-row:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.cap-number{grid-row:1/4;padding-top:3px;color:var(--meta);font-size:9px}
+.capability-row h3{color:var(--ink);font-size:18px;line-height:1.3;letter-spacing:-.025em;font-weight:550}
+.capability-row p,.capability-row>a{grid-column:2}
+.capability-row p{max-width:510px;color:var(--muted);font-size:13px;line-height:1.65}
+.capability-row>a{align-self:end;width:max-content;margin-top:3px;color:var(--muted);font:10px var(--mono);transition:color .35s var(--ease)}
+.capability-row>a:hover{color:var(--accent)}
+
+/* Three-column skills matrix */
+.about .bento{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.about .bento .s4,.about .bento .s2{grid-column:span 1}
+.about .bento .tile{min-height:210px}
+.about .bento .tile:first-child{grid-column:span 2}
+.about .bento .tile:first-child p{max-width:700px}
+.about .bento .tile:nth-child(2){grid-column:span 1}
+.about .bento .tile:nth-child(3){grid-column:span 1}
+.about .bento .tile:nth-child(4),.about .bento .tile:nth-child(5){grid-column:span 1}
+.about .bento .tile:nth-child(5){grid-column:span 2}
+.about .bento .tile:nth-child(4)::before,.about .bento .tile:nth-child(5)::before{display:block;margin-bottom:18px;color:var(--meta);font:9px var(--mono);letter-spacing:.1em}
+.about .bento .tile:nth-child(4)::before{content:"01 / APPLIED AI & AGENTIC SYSTEMS"}
+.about .bento .tile:nth-child(5)::before{content:"02 / FULL-STACK, CLOUD & DATA"}
+
+/* Profile and technical matrix */
+.profile-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(150px,.55fr) minmax(220px,.9fr);gap:12px;margin-bottom:12px}
+.profile-grid .tile{min-height:198px}
+.profile-focus p{max-width:700px}
+.skills-matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.skill-card{min-height:225px}
+.matrix-index{display:block;margin-bottom:30px;color:var(--meta);font:9px/1.5 var(--mono);letter-spacing:.08em}
+.skill-card .label{color:var(--muted)}
+
+/* Editorial experience ledger */
+.tl{position:relative;padding-left:0}
+.tl::before{display:none}
+.job{position:relative;margin:0}
+.job .tile{display:grid;grid-template-columns:minmax(190px, .34fr) minmax(0,1fr);column-gap:clamp(25px,5vw,76px);padding:30px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;backdrop-filter:none}
+.job:last-child .tile{border-bottom:1px solid var(--line)}
+.job .tile::after{display:none}
+.job .jh{display:contents}
+.job .jh h3{grid-column:2;grid-row:1;margin:0;color:var(--ink);font-size:20px}
+.when{grid-column:1;grid-row:1;color:var(--muted);font-size:10px;line-height:1.7}
+.org{color:var(--muted);font-weight:400}
+.note{grid-column:2;margin-top:7px;color:var(--meta);font:10px/1.6 var(--mono)}
+.job ul{grid-column:2;grid-row:2;display:grid;gap:8px;margin-top:14px;list-style:none}
+.job li{position:relative;padding-left:17px;color:var(--muted);font-size:13px;line-height:1.65}
+.job li::before{position:absolute;left:0;color:var(--meta);content:"—";font-family:var(--mono)}
+.job .tags{grid-column:2;margin-top:17px}
+
+/* Process and contact */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step .n{display:block;margin-bottom:27px;color:var(--meta);font-size:10px}
+.step h3{margin-bottom:9px;font-size:17px}
+.step p{font-size:13px}
+.contact{text-align:center;padding:144px 0 122px}
+.contact>small{display:block;color:var(--meta)!important;font:10px var(--mono)!important;letter-spacing:.12em!important}
+.contact h2{max-width:900px;margin:22px auto 0;color:var(--ink);font-size:clamp(48px,8vw,104px);line-height:.98;letter-spacing:-.065em;font-weight:550}
+.contact h2 .g{color:var(--muted)}
+.contact p{max-width:600px;margin:25px auto 0;color:var(--muted);font-size:14px;line-height:1.7}
+.contact .cta{justify-content:center;margin-top:27px}
+.contact .cta button{cursor:pointer}
+.copy-status{display:inline-block;min-height:22px;margin-top:11px;color:var(--accent);font:10px var(--mono);letter-spacing:.1em}
+.contact .social-links{display:flex;justify-content:center;gap:22px;margin-top:23px;color:var(--meta);font:10px var(--mono)}
+.contact .social-links a{transition:color .35s var(--ease)}
+.contact .social-links a:hover{color:var(--ink)}
+.closing-line{margin-top:28px!important;color:var(--meta)!important;font:10px var(--mono)!important;letter-spacing:.06em}
+footer{border-top:1px solid var(--line);padding:20px 0;background:rgba(255,255,255,.012);color:var(--meta);font:9px var(--mono)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* help + case studies + process */
-.cs{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
-.cs summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--accent);list-style:none;display:flex;align-items:center;gap:8px}
-.cs summary::-webkit-details-marker{display:none}
-.cs summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);border-radius:5px;transition:.2s}
-.cs[open] summary::before{content:"\2212";color:var(--accent);border-color:var(--accent)}
-.cs dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin-top:14px;font-size:14.5px}
-.cs dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
-.cs dd{color:var(--text);opacity:.88}
-.proj .tags{margin-top:16px}
-.proj,section{scroll-margin-top:90px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.step .n{font-family:var(--mono);font-size:12px;color:var(--accent);display:block;margin-bottom:14px}
-.step h3{font-size:20px}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}.cs dl{grid-template-columns:1fr;gap:2px}.cs dd{margin-bottom:10px}}
-
-@media (max-width:900px){
-  .capability-row{grid-template-columns:38px minmax(200px,.8fr) minmax(240px,1.2fr)}
-  .capability-row>a{grid-column:2/-1}
-  .featured{column-gap:22px;padding:26px}
-  .hero{grid-template-columns:1fr;padding-top:84px;gap:38px;min-height:auto}
-  .hero-summary{max-width:600px}
-  .s2,.s3,.s4{grid-column:span 6}
-  nav ul li.hide{display:list-item}
+/* Motion */
+html.motion-ready .rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+html.motion-ready .rv.is-visible{opacity:1;transform:translateY(0)}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+  .hero .eyebrow,.hero h1,.hero .role,.hero .cta,.hero .status,.hero-summary{animation:enter .8s var(--ease) both}
+  .hero .eyebrow{animation-delay:.05s}.hero h1{animation-delay:.11s}.hero .role{animation-delay:.17s}.hero .cta{animation-delay:.23s}.hero .status{animation-delay:.29s}.hero-summary{animation-delay:.11s}
 }
-@media (max-width:640px){.capability-row{grid-template-columns:34px 1fr;gap:8px 14px;padding:20px 4px}.capability-row h3,.capability-row p,.capability-row>a{grid-column:2}.capability-row p{margin-top:2px}.capability-row>a{padding-top:4px}.featured{grid-template-columns:1fr;row-gap:12px}.featured .num,.featured .vis,.featured h3,.featured p,.featured .cs,.featured .tags{grid-column:1;grid-row:auto}.featured .vis{min-height:190px;height:190px;margin:0}.featured h3{margin-top:6px;font-size:25px}}
-@media (max-width:520px){ .wrap{padding:0 20px} nav{padding:12px 20px} nav ul li:nth-child(2),nav ul li:nth-child(3){display:none} nav ul a{padding:5px 8px;font-size:12px} .proj .vis.dg{overflow-x:auto;justify-content:flex-start;height:190px} .proj .vis.dg svg{min-width:440px} .credential-list{justify-content:flex-start;gap:10px 22px} }
-@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+
+/* Responsive */
+@media (max-width:1050px){
+  nav{grid-template-columns:auto 1fr auto;gap:10px;padding-inline:22px}
+  nav ul a{padding-inline:8px;font-size:11px}
+  .nav-status{display:none}
+  .hero{grid-template-columns:minmax(0,1.3fr) minmax(270px,.8fr);gap:45px}
+  .capability-row{min-height:220px}
+}
+@media (max-width:820px){
+  .wrap{width:min(100% - 40px,var(--content))}
+  nav{grid-template-columns:1fr auto;height:auto;min-height:64px;padding:10px 20px;gap:8px 16px}
+  nav ul{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:2px}
+  nav ul a{padding:5px 7px;font-size:10px}
+  .nav-actions{grid-column:2;grid-row:1}
+  .hero{min-height:auto;grid-template-columns:1fr;padding-block:76px 66px;gap:38px}
+  .hero>div:first-child{max-width:760px}
+  .hero-summary{max-width:620px}
+  .s2,.s3,.s4{grid-column:span 3}
+  .featured{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px;padding:24px}
+  .capability-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+  .profile-grid .tile:first-child{grid-column:1/-1}
+  .skills-matrix{grid-template-columns:1fr}
+  .skill-card{min-height:0}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .credential-list{justify-content:flex-start;gap:10px 24px}
+}
+@media (max-width:620px){
+  .wrap{width:calc(100% - 36px)}
+  nav{padding-inline:18px}
+  nav ul a{padding-inline:4px;font-size:9px}
+  .nav-cta{padding:7px 9px;font-size:9px}
+  .hero{padding-block:66px 56px;gap:32px}
+  .eyebrow{font-size:9px;letter-spacing:.08em}
+  h1{font-size:clamp(2.55rem,12vw,4.4rem)}
+  .role{margin-block:20px 26px}
+  .btn{padding:10px 12px;font-size:11px}
+  .status{font-size:9px}
+  section{padding-top:82px}
+  .sh{display:block;margin-bottom:27px}
+  .sh p{margin-top:14px}
+  .bento,.about .bento{grid-template-columns:1fr;gap:10px}
+  .s2,.s3,.s4,.s6,.about .bento .tile:first-child,.about .bento .tile:nth-child(2),.about .bento .tile:nth-child(3),.about .bento .tile:nth-child(4),.about .bento .tile:nth-child(5){grid-column:1}
+  .tile{padding:20px}
+  .proj{min-height:0}
+  .featured{display:flex;flex-direction:column;padding:20px}
+  .featured .num{order:0}.featured .vis{order:1;width:100%;height:180px;min-height:180px;margin:0}.featured h3{order:2;margin:4px 0 0;font-size:24px}.featured>p{order:3}.featured .cs{order:4;width:100%}.featured .impact-strip{order:5;width:100%}.featured .tags{order:6}
+  .proj .vis{height:150px}
+  .cs dl{grid-template-columns:78px 1fr;gap:7px 10px;font-size:11px}
+  .capability-list{grid-template-columns:1fr}
+  .profile-grid{grid-template-columns:1fr}
+  .profile-grid .tile:first-child{grid-column:1}
+  .profile-grid .tile{min-height:0}
+  .skills-matrix{grid-template-columns:1fr}
+  .matrix-index{margin-bottom:18px}
+  .capability-row{min-height:0;padding:19px;gap:8px 12px}
+  .capability-row h3{font-size:17px}
+  .capability-row p{font-size:12px}
+  .about .bento .tile{min-height:0}
+  .job .tile{grid-template-columns:1fr;gap:0;padding-block:24px}
+  .job .jh h3,.when,.job ul,.job .tags,.note{grid-column:1}
+  .when{grid-row:1;margin-bottom:8px}
+  .job .jh h3{grid-row:2}
+  .job ul{grid-row:3;margin-top:12px}
+  .note{margin-top:7px}
+  .job li{font-size:12px}
+  .steps{grid-template-columns:1fr;gap:10px}
+  .step .n{margin-bottom:16px}
+  .contact{padding:103px 0 85px}
+  .contact h2{font-size:clamp(46px,14vw,76px)}
+  .contact p{font-size:13px}
+  .contact .cta{gap:7px}
+  .credential-list{font-size:8px;gap:9px 16px}
+  footer .wrap{font-size:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  .pointer-wash{display:none}
+  html.motion-ready .rv{opacity:1;transform:none}
+}
+@media (pointer:coarse){.pointer-wash{display:none}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
 <div class="pointer-wash" aria-hidden="true"></div>
+<svg class="grain" aria-hidden="true" focusable="false"><filter id="grain-filter"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain-filter)"/></svg>
 
-<nav>
+<nav aria-label="Primary navigation">
   <a class="logo" href="#top"><span class="dot"></span>tim.hanby</a>
   <ul>
-    <li class="hide"><a href="#projects">Selected work</a></li>
-    <li class="hide"><a href="#help">Capabilities</a></li>
-    <li class="hide"><a href="#process">Approach</a></li>
-    <li class="hide"><a href="#contact">Contact</a></li>
+    <li><a href="#projects">Selected work</a></li>
+    <li><a href="#help">Capabilities</a></li>
+    <li><a href="#process">Approach</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
+  <div class="nav-actions"><span class="nav-status"><i aria-hidden="true"></i>Available for consulting</span><a class="nav-cta" href="#contact">Start a conversation ↗</a></div>
 </nav>
 
 <main id="top">
@@ -200,7 +342,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h1>I help operations teams <span class="g">connect legacy systems and apply AI</span>, backed by 20 years building enterprise software.</h1>
     <div class="role">Senior engineering for operations-heavy businesses.</div>
     <div class="cta">
-      <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span></a>
+      <a class="btn primary" data-mail="?subject=Project%20or%20role%3A%20" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span></a>
       <a class="btn" href="#projects">Selected work <span aria-hidden="true">↓</span></a>
       <a class="btn" href="https://www.linkedin.com/in/tim-hanby/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
@@ -210,15 +353,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
 
-  <div class="hero-summary">
+  <aside class="hero-summary" aria-label="System telemetry">
     <span class="label">Dealer invoice workflow · Selected project</span>
     <p>Recent work connects OEM dealer portals, shared inboxes, document extraction, and business systems—with error handling and operator controls built in.</p>
     <div class="summary-grid">
       <div><strong>20+</strong><span>years in software</span></div>
       <div><strong>10M+</strong><span>daily API requests supported</span></div>
     </div>
+    <div class="spec-stack"><span class="spec-kicker">CORE STACK</span><span>Playwright · Claude · Google Sheets</span></div>
     <a class="summary-link" href="#p001">Explore this case study <span aria-hidden="true">→</span></a>
-  </div>
+    <a class="summary-contact" data-mail="?subject=Project%20or%20role%3A%20" href="#contact">Discuss an engagement ↗</a>
+  </aside>
 </div>
 
 <div class="credential-band"><div class="wrap credential-list"><span>Automotive &amp; dealer groups</span><span>Property management</span><span>Online proctoring</span><span>Restaurant operations</span></div></div>
@@ -227,11 +372,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="projects">
   <div class="sh rv"><div><small>01 / SELECTED WORK</small><h2>Selected work.</h2></div><p>Client systems and product work, with the context, constraints, and decisions behind each project.</p></div>
   <div class="bento">
-    <div class="tile s6 proj rv featured" id="p001"><span class="num">001 · CASE STUDY</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="Dealer invoice pipeline diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah001" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#718391"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="414.0" y1="62.0" x2="414.0" y2="106.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="364.0" y1="126.0" x2="348.0" y2="126.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="248.0" y1="126.0" x2="232.0" y2="126.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="132.0" y1="126.0" x2="116.0" y2="126.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah001)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Email</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">VIN spotted</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Playwright</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">portal login</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="298.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">OEM portal</text><text x="298.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">no API</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Invoice</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">PDF</text><rect x="16.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#74869b" stroke-width="1.2"/><text x="66.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Sheets</text><text x="66.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">output</text><rect x="132.0" y="106.0" width="100.0" height="40" rx="7" fill="rgba(162,87,54,.08)" stroke="#a25736" stroke-width="1.2"/><text x="182.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Claude</text><text x="182.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">extract</text><rect x="248.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="298.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Raw text</text><text x="298.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">to Claude</text><rect x="364.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="414.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Parse</text><text x="414.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">server-side</text></svg></div><h3>Dealer invoice intelligence</h3><p>No API existed, so the pipeline drives OEM dealer portals with Playwright: it spots VINs in email, logs in, downloads the invoice and has Claude extract the data into Google Sheets. Heavy parsing runs server-side so Claude only sees raw text, which keeps costs down.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>Getting vehicle invoice data meant logging into manufacturer portals one VIN at a time.</dd><dt>Constraint</dt><dd>The OEM portals have no API.</dd><dt>Built</dt><dd>Playwright automation triggered by VINs in email, server-side parsing, and Claude extraction into Google Sheets.</dd><dt>Trade-off</dt><dd>Browser automation is more fragile than an API, but it was the only way in. Sending Claude parsed text instead of whole files keeps the cost per invoice down.</dd><dt>Impact</dt><dd>[X dealer invoices processed/month] · [Y operator hours saved/month] · [Z% lower Claude token spend vs. full PDFs]</dd></dl></details><div class="tags"><span class="tag">Playwright</span><span class="tag">Claude</span><span class="tag">Google Sheets</span></div></div>
-    <div class="tile s3 proj rv" id="p002"><span class="num">002</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="AP invoice extraction diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah002" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#718391"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah002)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah002)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah002)"/><line x1="116.0" y1="107.9" x2="248.0" y2="60.1" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah002)"/><line x1="182.0" y1="106.0" x2="182.0" y2="62.0" stroke="#a25736" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ah002)"/><line x1="414.0" y1="62.0" x2="414.0" y2="106.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah002)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">AP inbox</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">Outlook</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Logic App</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">1 at a time</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="rgba(162,87,54,.08)" stroke="#a25736" stroke-width="1.2"/><text x="298.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Claude</text><text x="298.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">PDF / image</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#74869b" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Database</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">+ erroredAt</text><rect x="16.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="66.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Upload UI</text><text x="66.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">manual</text><rect x="132.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="182.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Kill switch</text><text x="182.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">on / off</text><rect x="364.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#74869b" stroke-width="1.2"/><text x="414.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Review UI</text><text x="414.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">tracking</text></svg></div><h3>AP invoice extraction</h3><p>An Azure Logic App watches an accounts-payable inbox and sends each attached invoice to Claude for vendor, amount, dates and invoice number. Every step saves state and logs failures, invoices run one at a time to respect API limits, and a kill switch disables it all.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>Vendor invoices land in an accounts-payable inbox and had to be keyed in by hand.</dd><dt>Constraint</dt><dd>PDFs and images, sometimes several per email, and Claude API concurrency limits.</dd><dt>Built</dt><dd>A Logic App that handles each attachment, Claude extraction, a database record saved first with an error timestamp on failure, a manual-upload screen and a kill switch.</dd><dt>Trade-off</dt><dd>One-at-a-time processing is slower but avoids rate-limit failures. The manual-upload path repeats the Logic App steps; the next step is routing both through one API.</dd><dt>Impact</dt><dd>[X invoices processed/month] · [Y staff hours saved/month] · [Z% completed without manual correction]</dd></dl></details><div class="tags"><span class="tag">Azure Logic Apps</span><span class="tag">Claude</span><span class="tag">TypeScript</span></div></div>
-    <div class="tile s3 proj rv" id="p003"><span class="num">003</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="LLM platform integration diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah003" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#718391"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="364.0" y1="126.0" x2="348.0" y2="126.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="298.0" y1="106.0" x2="298.0" y2="62.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="182.0" y1="106.0" x2="182.0" y2="62.0" stroke="#9aabb7" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ah003)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="rgba(162,87,54,.08)" stroke="#a25736" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Chatbot</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">LLM</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Tool layer</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">testable</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="298.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Adapter</text><text x="298.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">base class</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">PM APIs</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">ResMan · backoff</text><rect x="16.0" y="106.0" width="216.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="124.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Observability</text><text x="124.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">Sentry · tracing · health</text><rect x="364.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="414.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Webhooks</text><text x="414.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">inbound</text><rect x="248.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="298.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Handler</text><text x="298.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">verify · retry</text></svg></div><h3>LLM platform build-out</h3><p>Built the integration and reliability layer for a tenant-messaging chatbot: an integration adapter framework, shared webhook handling, health checks, Sentry logging, tracing, rate limiting, test coverage and a refactored LLM tool layer.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>Every new property-management integration meant copying code.</dd><dt>Constraint</dt><dd>New integrations kept coming while the chatbot stayed live.</dd><dt>Built</dt><dd>An adapter base class, shared webhook handler, consolidated utilities, onboarding checklist, health checks, Sentry logging, tracing, rate limiting with backoff, ORM and integration tests, and a refactored LLM tool layer.</dd><dt>Trade-off</dt><dd>The platform stayed one service rather than splitting into microservices, because LLM inference, not infrastructure, was the bottleneck.</dd><dt>Impact</dt><dd>[N integrations on shared adapter] · [X% faster partner onboarding] · [Y fewer integration incidents/quarter]</dd></dl></details><div class="tags"><span class="tag">Architecture</span><span class="tag">LLM systems</span></div></div>
-    <div class="tile s3 proj rv" id="p004"><span class="num">004</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="Secure exam browser diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah004" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#718391"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah004)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah004)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah004)"/><line x1="182.0" y1="62.0" x2="182.0" y2="106.0" stroke="#9aabb7" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ah004)"/><line x1="298.0" y1="62.0" x2="298.0" y2="106.0" stroke="#9aabb7" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ah004)"/><line x1="414.0" y1="106.0" x2="414.0" y2="62.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah004)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Login</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">auth</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">System check</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">cam · mic · VM</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="298.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Lockdown</text><text x="298.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">no capture</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#74869b" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Exam</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">locked</text><rect x="16.0" y="106.0" width="332.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="182.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Backend</text><text x="182.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">event stream</text><rect x="364.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="414.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Proctor</text><text x="414.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">video · chat</text></svg></div><h3>Secure exam browser</h3><p>One Electron app replaced a plugin, a script and a remote-support install: process monitoring, VM detection, screen-capture blocking, OS lockdown and webcam streaming.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>Securing an exam took a browser plugin, a script and a remote-support install. It was clunky and could be worked around.</dd><dt>Constraint</dt><dd>Lock down the operating system on testers' own machines while streaming webcam and audio to a live proctor.</dd><dt>Built</dt><dd>One Electron app with process monitoring, VM and remote-control detection, screen-capture blocking, taskbar and task-switcher lockdown, server events and proctor controls.</dd><dt>Trade-off</dt><dd>Electron gives system-level access a browser can't, at the cost of shipping and updating a desktop app.</dd><dt>Impact</dt><dd>[N exam sessions supported/term] · [X support hours saved/term] · [Y installs consolidated into one app]</dd></dl></details><div class="tags"><span class="tag">Electron</span><span class="tag">Security</span></div></div>
-    <div class="tile s6 proj rv" id="p005"><span class="num">005</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="Self-serve kiosk diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah005" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#718391"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="298.0" y1="62.0" x2="298.0" y2="106.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="248.0" y1="126.0" x2="232.0" y2="126.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="132.0" y1="126.0" x2="116.0" y2="126.0" stroke="#9aabb7" stroke-width="1.3" marker-end="url(#ah005)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#a25736" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Menu</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">touch UI</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Cart</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">summary</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="298.0" y="46.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Order</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#74869b" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Register</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">print</text><rect x="16.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#74869b" stroke-width="1.2"/><text x="66.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Research</text><text x="66.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">field test</text><rect x="132.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="182.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Warehouse</text><text x="182.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">data</text><rect x="248.0" y="106.0" width="100.0" height="40" rx="7" fill="#ffffff" stroke="#c7d3dc" stroke-width="1.2"/><text x="298.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#183449" font-family="var(--mono)">Batch</text><text x="298.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#5e6f7d" font-family="var(--mono)">transactions</text></svg></div><h3>Self-serve kiosk</h3><p>Ordering kiosk proof of concept on Elo hardware for a restaurant chain's field test: menu, cart, register printing and data-warehouse batching.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>The chain wanted to test self-serve ordering before paying for a full kiosk rollout.</dd><dt>Constraint</dt><dd>Cheap enough to be a trial, polished enough to produce real research data.</dd><dt>Built</dt><dd>A kiosk app on Elo hardware with animations, menu, cart, register printing and transaction batching to a data warehouse.</dd><dt>Trade-off</dt><dd>Franchise management, admin dashboards and kitchen displays were left out to keep the trial low-cost, with room to add them later.</dd><dt>Impact</dt><dd>[N customer sessions observed] · [X days to validate demand] · [Y orders captured for analysis]</dd></dl></details><div class="tags"><span class="tag">Kiosk</span><span class="tag">Data</span></div></div>
+    <div class="tile s6 proj rv featured" id="p001"><span class="num">001 · CASE STUDY</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="Dealer invoice pipeline diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah001" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#72727e"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="414.0" y1="62.0" x2="414.0" y2="106.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="364.0" y1="126.0" x2="348.0" y2="126.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="248.0" y1="126.0" x2="232.0" y2="126.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah001)"/><line x1="132.0" y1="126.0" x2="116.0" y2="126.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah001)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Email</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">VIN spotted</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Playwright</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">portal login</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="298.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">OEM portal</text><text x="298.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">no API</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Invoice</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">PDF</text><rect x="16.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#777783" stroke-width="1.2"/><text x="66.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Sheets</text><text x="66.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">output</text><rect x="132.0" y="106.0" width="100.0" height="40" rx="7" fill="rgba(16,185,129,.08)" stroke="#10B981" stroke-width="1.2"/><text x="182.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Claude</text><text x="182.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">extract</text><rect x="248.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="298.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Raw text</text><text x="298.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">to Claude</text><rect x="364.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="414.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Parse</text><text x="414.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">server-side</text></svg></div><h3>Dealer invoice intelligence</h3><p>No API existed, so the pipeline drives OEM dealer portals with Playwright: it spots VINs in email, logs in, downloads the invoice and has Claude extract the data into Google Sheets. Heavy parsing runs server-side so Claude only sees raw text, which keeps costs down.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>Getting vehicle invoice data meant logging into manufacturer portals one VIN at a time.</dd><dt>Constraint</dt><dd>The OEM portals have no API.</dd><dt>Built</dt><dd>Playwright automation triggered by VINs in email, server-side parsing, and Claude extraction into Google Sheets.</dd><dt>Trade-off</dt><dd>Browser automation is more fragile than an API, but it was the only way in. Sending Claude parsed text instead of whole files keeps the cost per invoice down.</dd></dl></details><div class="impact-strip"><span class="impact-label">Impact</span><p>[X dealer invoices processed/month] · [Y operator hours saved/month] · [Z% lower Claude token spend vs. full PDFs]</p></div><div class="tags"><span class="tag">Playwright</span><span class="tag">Claude</span><span class="tag">Google Sheets</span></div></div>
+    <div class="tile s3 proj rv" id="p002"><span class="num">002</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="AP invoice extraction diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah002" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#72727e"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah002)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah002)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah002)"/><line x1="116.0" y1="107.9" x2="248.0" y2="60.1" stroke="#555560" stroke-width="1.3" marker-end="url(#ah002)"/><line x1="182.0" y1="106.0" x2="182.0" y2="62.0" stroke="#10B981" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ah002)"/><line x1="414.0" y1="62.0" x2="414.0" y2="106.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah002)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">AP inbox</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">Outlook</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Logic App</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">1 at a time</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="rgba(16,185,129,.08)" stroke="#10B981" stroke-width="1.2"/><text x="298.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Claude</text><text x="298.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">PDF / image</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#777783" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Database</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">+ erroredAt</text><rect x="16.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="66.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Upload UI</text><text x="66.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">manual</text><rect x="132.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="182.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Kill switch</text><text x="182.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">on / off</text><rect x="364.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#777783" stroke-width="1.2"/><text x="414.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Review UI</text><text x="414.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">tracking</text></svg></div><h3>AP invoice extraction</h3><p>An Azure Logic App watches an accounts-payable inbox and sends each attached invoice to Claude for vendor, amount, dates and invoice number. Every step saves state and logs failures, invoices run one at a time to respect API limits, and a kill switch disables it all.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>Vendor invoices land in an accounts-payable inbox and had to be keyed in by hand.</dd><dt>Constraint</dt><dd>PDFs and images, sometimes several per email, and Claude API concurrency limits.</dd><dt>Built</dt><dd>A Logic App that handles each attachment, Claude extraction, a database record saved first with an error timestamp on failure, a manual-upload screen and a kill switch.</dd><dt>Trade-off</dt><dd>One-at-a-time processing is slower but avoids rate-limit failures. The manual-upload path repeats the Logic App steps; the next step is routing both through one API.</dd></dl></details><div class="impact-strip"><span class="impact-label">Impact</span><p>[X invoices processed/month] · [Y staff hours saved/month] · [Z% completed without manual correction]</p></div><div class="tags"><span class="tag">Azure Logic Apps</span><span class="tag">Claude</span><span class="tag">TypeScript</span></div></div>
+    <div class="tile s3 proj rv" id="p003"><span class="num">003</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="LLM platform integration diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah003" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#72727e"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="364.0" y1="126.0" x2="348.0" y2="126.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="298.0" y1="106.0" x2="298.0" y2="62.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah003)"/><line x1="182.0" y1="106.0" x2="182.0" y2="62.0" stroke="#555560" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ah003)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="rgba(16,185,129,.08)" stroke="#10B981" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Chatbot</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">LLM</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Tool layer</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">testable</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="298.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Adapter</text><text x="298.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">base class</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">PM APIs</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">ResMan · backoff</text><rect x="16.0" y="106.0" width="216.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="124.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Observability</text><text x="124.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">Sentry · tracing · health</text><rect x="364.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="414.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Webhooks</text><text x="414.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">inbound</text><rect x="248.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="298.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Handler</text><text x="298.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">verify · retry</text></svg></div><h3>LLM platform build-out</h3><p>Built the integration and reliability layer for a tenant-messaging chatbot: an integration adapter framework, shared webhook handling, health checks, Sentry logging, tracing, rate limiting, test coverage and a refactored LLM tool layer.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>Every new property-management integration meant copying code.</dd><dt>Constraint</dt><dd>New integrations kept coming while the chatbot stayed live.</dd><dt>Built</dt><dd>An adapter base class, shared webhook handler, consolidated utilities, onboarding checklist, health checks, Sentry logging, tracing, rate limiting with backoff, ORM and integration tests, and a refactored LLM tool layer.</dd><dt>Trade-off</dt><dd>The platform stayed one service rather than splitting into microservices, because LLM inference, not infrastructure, was the bottleneck.</dd></dl></details><div class="impact-strip"><span class="impact-label">Impact</span><p>[N integrations on shared adapter] · [X% faster partner onboarding] · [Y fewer integration incidents/quarter]</p></div><div class="tags"><span class="tag">Architecture</span><span class="tag">LLM systems</span></div></div>
+    <div class="tile s3 proj rv" id="p004"><span class="num">004</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="Secure exam browser diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah004" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#72727e"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah004)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah004)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah004)"/><line x1="182.0" y1="62.0" x2="182.0" y2="106.0" stroke="#555560" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ah004)"/><line x1="298.0" y1="62.0" x2="298.0" y2="106.0" stroke="#555560" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ah004)"/><line x1="414.0" y1="106.0" x2="414.0" y2="62.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah004)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Login</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">auth</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">System check</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">cam · mic · VM</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="298.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Lockdown</text><text x="298.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">no capture</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#777783" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Exam</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">locked</text><rect x="16.0" y="106.0" width="332.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="182.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Backend</text><text x="182.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">event stream</text><rect x="364.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="414.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Proctor</text><text x="414.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">video · chat</text></svg></div><h3>Secure exam browser</h3><p>One Electron app replaced a plugin, a script and a remote-support install: process monitoring, VM detection, screen-capture blocking, OS lockdown and webcam streaming.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>Securing an exam took a browser plugin, a script and a remote-support install. It was clunky and could be worked around.</dd><dt>Constraint</dt><dd>Lock down the operating system on testers' own machines while streaming webcam and audio to a live proctor.</dd><dt>Built</dt><dd>One Electron app with process monitoring, VM and remote-control detection, screen-capture blocking, taskbar and task-switcher lockdown, server events and proctor controls.</dd><dt>Trade-off</dt><dd>Electron gives system-level access a browser can't, at the cost of shipping and updating a desktop app.</dd></dl></details><div class="impact-strip"><span class="impact-label">Impact</span><p>[N exam sessions supported/term] · [X support hours saved/term] · [Y installs consolidated into one app]</p></div><div class="tags"><span class="tag">Electron</span><span class="tag">Security</span></div></div>
+    <div class="tile s6 proj rv" id="p005"><span class="num">005</span><div class="vis dg"><svg viewBox="0 0 480 170" role="img" aria-label="Self-serve kiosk diagram" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah005" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#72727e"/></marker></defs><line x1="116.0" y1="42.0" x2="132.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="232.0" y1="42.0" x2="248.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="348.0" y1="42.0" x2="364.0" y2="42.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="298.0" y1="62.0" x2="298.0" y2="106.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="248.0" y1="126.0" x2="232.0" y2="126.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah005)"/><line x1="132.0" y1="126.0" x2="116.0" y2="126.0" stroke="#555560" stroke-width="1.3" marker-end="url(#ah005)"/><rect x="16.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#10B981" stroke-width="1.2"/><text x="66.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Menu</text><text x="66.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">touch UI</text><rect x="132.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="182.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Cart</text><text x="182.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">summary</text><rect x="248.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="298.0" y="46.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Order</text><rect x="364.0" y="22.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#777783" stroke-width="1.2"/><text x="414.0" y="39.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Register</text><text x="414.0" y="53.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">print</text><rect x="16.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#777783" stroke-width="1.2"/><text x="66.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Research</text><text x="66.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">field test</text><rect x="132.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="182.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Warehouse</text><text x="182.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">data</text><rect x="248.0" y="106.0" width="100.0" height="40" rx="7" fill="#1a1a20" stroke="#373740" stroke-width="1.2"/><text x="298.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e5e5e9" font-family="var(--mono)">Batch</text><text x="298.0" y="137.0" text-anchor="middle" font-size="9.5" fill="#9898A6" font-family="var(--mono)">transactions</text></svg></div><h3>Self-serve kiosk</h3><p>Ordering kiosk proof of concept on Elo hardware for a restaurant chain's field test: menu, cart, register printing and data-warehouse batching.</p><details class="cs"><summary>case study</summary><dl><dt>Problem</dt><dd>The chain wanted to test self-serve ordering before paying for a full kiosk rollout.</dd><dt>Constraint</dt><dd>Cheap enough to be a trial, polished enough to produce real research data.</dd><dt>Built</dt><dd>A kiosk app on Elo hardware with animations, menu, cart, register printing and transaction batching to a data warehouse.</dd><dt>Trade-off</dt><dd>Franchise management, admin dashboards and kitchen displays were left out to keep the trial low-cost, with room to add them later.</dd></dl></details><div class="impact-strip"><span class="impact-label">Impact</span><p>[N customer sessions observed] · [X days to validate demand] · [Y orders captured for analysis]</p></div><div class="tags"><span class="tag">Kiosk</span><span class="tag">Data</span></div></div>
   </div>
 </section>
 
@@ -264,13 +409,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="about">
   <div class="sh rv"><div><small>03 / BACKGROUND</small><h2>Experience across systems<br>that have to work.</h2></div>
   <p>From high-volume APIs to AI-assisted operations, my work connects business needs to software that teams can run and maintain.</p></div>
-  <div class="bento">
-    <div class="tile s4 rv"><span class="label">Core focus</span><h3>Senior engineering for complex operations</h3>
-      <p>I have led delivery across automotive, property management, online education, and restaurant operations. Work ranges from Java enterprise applications and high-volume APIs to browser automation and AI document workflows.</p></div>
-    <div class="tile s2 rv"><span class="label">Experience</span><div class="big">20+</div><p>Years building enterprise software</p></div>
-    <div class="tile s2 rv"><span class="label">Industries</span><h3>Automotive, property, education, food service</h3><p>Dealer groups, property managers, online proctoring, and restaurant chains</p></div>
-    <div class="tile s2 rv"><span class="label">AI &amp; automation</span><div class="tags"><span class="tag">Anthropic Claude API</span><span class="tag">OpenAI API</span><span class="tag">MCP</span><span class="tag">Document extraction</span><span class="tag">Ollama</span><span class="tag">Playwright</span><span class="tag">n8n</span><span class="tag">Azure Logic Apps</span></div></div>
-    <div class="tile s2 rv"><span class="label">Languages &amp; platforms</span><div class="tags"><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">Ruby</span><span class="tag">SQL</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">SvelteKit</span><span class="tag">Electron</span><span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">A/B testing</span><span class="tag">Statistics</span><span class="tag">KPI reporting</span></div></div>
+  <div class="profile-grid">
+    <article class="tile profile-focus rv"><span class="label">Core focus</span><h3>Senior engineering for complex operations</h3>
+      <p>I have led delivery across automotive, property management, online education, and restaurant operations. Work ranges from Java enterprise applications and high-volume APIs to browser automation and AI document workflows.</p></article>
+    <article class="tile rv"><span class="label">Experience</span><div class="big">20+</div><p>Years building enterprise software</p></article>
+    <article class="tile rv"><span class="label">Industries</span><h3>Automotive, property, education, food service</h3><p>Dealer groups, property managers, online proctoring, and restaurant chains</p></article>
+  </div>
+  <div class="skills-matrix">
+    <article class="tile skill-card rv"><span class="matrix-index">01 / APPLIED AI &amp; AGENTIC SYSTEMS</span><span class="label">AI &amp; automation</span><div class="tags"><span class="tag">Anthropic Claude API</span><span class="tag">OpenAI API</span><span class="tag">MCP</span><span class="tag">Document extraction</span><span class="tag">Ollama</span><span class="tag">Playwright</span><span class="tag">n8n</span><span class="tag">Azure Logic Apps</span></div></article>
+    <article class="tile skill-card rv"><span class="matrix-index">02 / FULL-STACK &amp; DISTRIBUTED CORE</span><span class="label">Languages &amp; platforms</span><div class="tags"><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">Ruby</span><span class="tag">SQL</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">SvelteKit</span><span class="tag">Electron</span></div></article>
+    <article class="tile skill-card rv"><span class="matrix-index">03 / CLOUD, DATA &amp; INFRASTRUCTURE</span><span class="label">Cloud, data &amp; delivery</span><div class="tags"><span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">A/B testing</span><span class="tag">Statistics</span><span class="tag">KPI reporting</span></div></article>
   </div>
 </section>
 
@@ -331,6 +479,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="rv">How engagements start. Send a quick note with your bottleneck or stack. I reply within 1 business day with initial thoughts or a scoped next step.</p>
   <div class="cta rv"><a class="btn primary" data-mail="?subject=Project%20or%20role%3A%20" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a><button class="btn" id="copyEmail" type="button" aria-describedby="copyStatus">Copy email</button><a class="btn" href="https://www.linkedin.com/in/tim-hanby/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">View résumé ↓</a></div>
   <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+  <p class="closing-line">Let’s build resilient systems.</p>
+  <div class="social-links"><a href="https://www.linkedin.com/in/tim-hanby/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/tehanby" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 </section>
 </div>
 </main>
@@ -339,16 +489,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 const email=['tim.hanby.dev','gmail.com'].join('@');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelector('#yr').textContent=new Date().getFullYear();
 document.querySelectorAll('[data-mail]').forEach(link=>link.href='mailto:'+email+link.dataset.mail);
+
 const copyButton=document.querySelector('#copyEmail');
 const copyStatus=document.querySelector('#copyStatus');
 let copyFeedbackTimer;
 copyButton.addEventListener('click',async()=>{
   try{
     await navigator.clipboard.writeText(email);
-    copyButton.textContent='Copied';
-    copyStatus.textContent='Email address copied.';
+    copyButton.textContent='COPIED';
+    copyStatus.textContent='COPIED TO CLIPBOARD';
   }catch{
     copyStatus.textContent='Copy unavailable. Email me at '+email+'.';
   }
@@ -359,7 +511,20 @@ copyButton.addEventListener('click',async()=>{
   },2200);
 });
 
-if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(!reducedMotion&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('motion-ready');
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  document.querySelectorAll('.rv').forEach((element,index)=>{
+    element.style.transitionDelay=(index%4)*65+'ms';
+    observer.observe(element);
+  });
+}
+
+if(matchMedia('(pointer:fine)').matches&&!reducedMotion){
   const root=document.documentElement;
   let targetX=50,targetY=42,currentX=50,currentY=42,frame=0;
   function followPointer(){
@@ -367,18 +532,30 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
     currentY+=(targetY-currentY)*.09;
     root.style.setProperty('--pointer-x',currentX+'%');
     root.style.setProperty('--pointer-y',currentY+'%');
-    if(Math.abs(targetX-currentX)>.08||Math.abs(targetY-currentY)>.08){
-      frame=requestAnimationFrame(followPointer);
-    }else{
-      frame=0;
-    }
+    if(Math.abs(targetX-currentX)>.08||Math.abs(targetY-currentY)>.08)frame=requestAnimationFrame(followPointer);
+    else frame=0;
   }
   addEventListener('pointermove',event=>{
-    if(event.pointerType==='touch')return;
     targetX=event.clientX/innerWidth*100;
     targetY=event.clientY/innerHeight*100;
     if(!frame)frame=requestAnimationFrame(followPointer);
   },{passive:true});
+  document.querySelectorAll('.tile,.capability-row').forEach(card=>{
+    card.addEventListener('pointermove',event=>{
+      const box=card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x',(event.clientX-box.left)+'px');
+      card.style.setProperty('--mouse-y',(event.clientY-box.top)+'px');
+    },{passive:true});
+  });
+  document.querySelectorAll('.btn,.nav-cta').forEach(button=>{
+    button.addEventListener('pointermove',event=>{
+      const box=button.getBoundingClientRect();
+      const x=(event.clientX-box.left)/box.width-.5;
+      const y=(event.clientY-box.top)/box.height-.5;
+      button.style.transform='translate('+x*4+'px,'+y*4+'px)';
+    },{passive:true});
+    button.addEventListener('pointerleave',()=>button.style.removeProperty('transform'));
+  });
 }
 </script>
 </body>
